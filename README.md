@@ -28,3 +28,7 @@ npm run dev
 - `src/student.jsx` – Screens der Studierenden
 - `src/amt.jsx` – Screens der Sachbearbeitung
 - `src/ui.jsx`, `src/styles.css` – gemeinsame Komponenten und Look
+
+## Deployment
+
+Live: https://bafoeg-prototyp.vercel.app (Vercel, Auto-Deploy bei jedem Push auf `main`).
