@@ -27,6 +27,14 @@ export function Login() {
   }
   return (
     <div className="login-wrap">
+      <div className="login-col">
+      <div className="card checker-teaser">
+        <div>
+          <strong>Neu hier? Förderchecker</strong>
+          <div className="muted small">Fünf Fragen, keine Anmeldung nötig. Du siehst vorab, ob und wie viel BAföG möglich ist.</div>
+        </div>
+        <button type="button" className="btn primary" onClick={() => go('check')}>Check starten <ArrowRight size={16} /></button>
+      </div>
       <form className="card login-card stack" onSubmit={submit} noValidate>
         <div>
           <h1>Willkommen im BAföG-Portal</h1>
@@ -51,11 +59,8 @@ export function Login() {
         <button className="btn primary" style={{ width: '100%' }}>
           Weiter zum Portal <ArrowRight size={18} />
         </button>
-        <div className="center small muted">
-          Noch unsicher, ob du Anspruch hast?{' '}
-          <button type="button" className="btn ghost small" onClick={() => go('check')}>Förderchecker starten</button>
-        </div>
       </form>
+      </div>
     </div>
   )
 }

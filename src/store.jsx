@@ -6,6 +6,7 @@ import {
   requiredDocs,
   addDays,
   sampleForm,
+  suggestBetrag,
   NACHWEISE,
 } from './data.js'
 
@@ -267,6 +268,27 @@ export function StoreProvider({ children }) {
           n.app.status = STATUS.ENTSCHEIDUNGSBEREIT
           log(n, 'Fachliche Prüfung abgeschlossen')
           n.toast = 'Antrag ist entscheidungsbereit'
+        }),
+      // Demo-Abkürzung: eingereichten Antrag direkt bis zum Bescheid bringen
+      skipToBescheid: () =>
+        mutate((n) => {
+          if (!n.app || n.app.phase === 'entwurf' || n.app.bescheid) return
+          requiredDocs(n.form).forEach((k) => {
+            n.docs[k] = { status: 'Akzeptiert', file: n.docs[k].file || 'Nachweis.pdf' }
+          })
+          n.app.bescheid = {
+            ergebnis: 'Bewilligung',
+            betrag: suggestBetrag(n.form),
+            datum: new Date().toISOString(),
+            grund: '',
+            vorausleistung: false,
+          }
+          n.app.phase = 'bescheid'
+          n.app.status = STATUS.BEWILLIGT
+          log(n, 'Demo: bis zum Bescheid übersprungen')
+          msg(n, 'Dein Bescheid ist da', 'Dein Antrag wurde bewilligt.')
+          n.page = 'bescheid'
+          window.scrollTo(0, 0)
         }),
       amtBescheid: ({ ergebnis, betrag, grund }) =>
         mutate((n) => {

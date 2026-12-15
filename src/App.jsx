@@ -9,7 +9,7 @@ import { Chat } from './chat.jsx'
 const initials = (f) => ((f.vorname[0] || '') + (f.nachname[0] || '')).toUpperCase() || 'ST'
 
 export default function App() {
-  const { s, go, setRole, resetAll } = useStore()
+  const { s, go, setRole, resetAll, skipToBescheid } = useStore()
   const { role, page, form, app, messages, toast } = s
   const unread = messages.filter((m) => !m.read).length
   const loggedOut = (page === 'login' || page === 'check') && role === 'student'
@@ -79,6 +79,12 @@ export default function App() {
         {app && <><span>Antragsstatus:</span><StatusChip status={app.status} /></>}
         {role === 'student' && app && app.phase !== 'entwurf' && app.phase !== 'bescheid' && app.phase !== 'zurueckgezogen' && app.phase !== 'nachforderung' && (
           <button className="btn light" onClick={() => setRole('amt')}>Als Sachbearbeitung weiterbearbeiten</button>
+        )}
+        {role === 'student' && !loggedOut && (
+          <button className="btn light" onClick={() => go('check')}>Förderchecker</button>
+        )}
+        {role === 'student' && app && app.phase !== 'entwurf' && !app.bescheid && app.phase !== 'zurueckgezogen' && (
+          <button className="btn light" onClick={skipToBescheid}>Direkt zum Bescheid</button>
         )}
         {role === 'amt' && app && (
           <button className="btn light" onClick={() => setRole('student')}>Zurück zur Studierendenansicht</button>
