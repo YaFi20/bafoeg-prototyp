@@ -2,6 +2,10 @@
 
 Dieses Repo ist der klickbare BAföG-Prototyp (Vite + React). Der Branch `main` wird bei jedem Push automatisch bei Vercel als Production deployt: https://bafoeg-prototyp.vercel.app
 
+## Worum es geht
+
+Klickbarer Prototyp für den BAföG-Antrag (Vorlesung Business Process Modelling, THA Augsburg). Studierende können einen beliebigen Fall durchspielen: Förderchecker, Antrag in fünf Schritten, Nachforderung beantworten, Bescheid, dazu ein Assistent und die Erklärung des Bescheids in einfacher Sprache. Die Sachbearbeitung ist nur ein Ausblick. Alles ist simuliert, nichts davon ist eine echte BAföG-Berechnung oder echte KI. Hintergrund, Prozessfluss, Entscheidungen und offene Ideen stehen in [`docs/PROJEKTKONTEXT.md`](docs/PROJEKTKONTEXT.md). Bitte vor größeren Änderungen lesen.
+
 ## Branch-Regel (verbindlich)
 
 **Niemals direkt auf `main` arbeiten oder pushen.**
