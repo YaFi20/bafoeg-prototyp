@@ -286,3 +286,18 @@ table.tbl { width: 100%; border-collapse: collapse; }
 .login-col .login-card { max-width: none; }
 .checker-teaser { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: var(--blue-soft); border-color: #c9dbf6; }
 @media (max-width: 500px) { .checker-teaser { flex-direction: column; align-items: stretch; } }
+
+/* ---------- Dashboard (Sachbearbeitung) ---------- */
+.kpi small { font-size: 15px; font-weight: 600; color: var(--muted); }
+.kpi .chip { margin-top: 6px; width: fit-content; }
+.dash-bars { display: flex; flex-direction: column; gap: 10px; }
+.dash-row { display: grid; grid-template-columns: 170px 1fr 32px; align-items: center; gap: 12px; font-size: 14px; }
+.dash-track { background: var(--bg); border-radius: 999px; height: 14px; overflow: hidden; }
+.dash-fill { height: 100%; border-radius: 999px; background: var(--blue); }
+.dash-fill.warn { background: #d99a2b; }
+.dash-fill.ok { background: #2e8b57; }
+.dash-fill.danger { background: var(--danger); }
+.dash-num { text-align: right; }
+@media (max-width: 640px) { .dash-row { grid-template-columns: 135px 1fr 24px; font-size: 13px; gap: 8px; } }
+.kpi > span { display: block; }
+.kpi > .chip { display: block; width: fit-content; }

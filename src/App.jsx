@@ -1,8 +1,9 @@
-import { Bell, FileText, Folder, House, Mail, ClipboardCheck, List, RotateCcw, Award } from 'lucide-react'
+import { Bell, FileText, Folder, House, Mail, ClipboardCheck, List, RotateCcw, Award, LayoutDashboard } from 'lucide-react'
 import { useStore } from './store.jsx'
 import { StatusChip } from './ui.jsx'
 import { BescheidPage, Confirm, DocsPage, Login, MessagesPage, NachforderungPage, Overview, StatusPage, Wizard } from './student.jsx'
 import { Cases, Review } from './amt.jsx'
+import { Dashboard } from './dashboard.jsx'
 import { Checker } from './checker.jsx'
 import { Chat } from './chat.jsx'
 
@@ -24,6 +25,7 @@ export default function App() {
   const amtNav = [
     ['cases', 'Fallübersicht', List],
     ['review', 'Antrag prüfen', ClipboardCheck],
+    ['dashboard', 'Dashboard', LayoutDashboard],
   ]
   const nav = role === 'amt' ? amtNav : studentNav
   const activePage = page === 'wizard' || page === 'confirm' ? 'overview' : page === 'nachforderung' ? 'status' : page
@@ -31,7 +33,7 @@ export default function App() {
   const pages = {
     overview: <Overview />, wizard: <Wizard />, confirm: <Confirm />, status: <StatusPage />,
     nachforderung: <NachforderungPage />, docs: <DocsPage />, messages: <MessagesPage />, bescheid: <BescheidPage />,
-    cases: <Cases />, review: <Review />,
+    cases: <Cases />, review: <Review />, dashboard: <Dashboard />,
   }
 
   return (
