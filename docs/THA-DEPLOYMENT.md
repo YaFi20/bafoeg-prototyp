@@ -1,5 +1,7 @@
 # Umzug auf die THA-Plattform
 
+> **STOPP, noch nicht ausrollen (Stand 25.12.2026).** Im Repo `public-bafoeg-app` liegt ein Startgerüst der Lehrkraft. Danach liefert die Plattform die Oberfläche unter app.public.bpm.ai.tha.de selbst, und das Repo enthält nur das Backend unter `/api/bafoeg/**`. Die Dateien in `deploy/tha/` könnten diese Oberfläche ersetzen. Erst `deploy/dev` im Infra-Repo ansehen und den Weg klären, dann diese Anleitung anpassen.
+
 Anleitung der Lehrkraft: https://start.bpm.ai.tha.de/agenten.md (bei Widersprüchen gilt sie).
 Ziel: https://app.public.bpm.ai.tha.de. Vercel bleibt online, bis das läuft.
 
