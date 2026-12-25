@@ -9,7 +9,7 @@ Anleitung der Lehrkraft: https://start.bpm.ai.tha.de/agenten.md. Startgerüst un
 - Unser Klick-Prototyp steckt im Backend und liegt unter https://app.public.bpm.ai.tha.de/api/bafoeg/app/
 - Vercel bleibt online, bis das läuft.
 
-**Noch nicht bestätigt:** ob die Plattform unter `/api/bafoeg/` auch ganze Seiten (HTML, JS, CSS) durchlässt. Das zeigt der erste Versuch oder die Antwort der Lehrkraft.
+Im Infra-Repo ist die Route `/api/bafoeg/**` an `bafoeg-service` eingetragen. **Noch nicht getestet:** ob der BFF ganze Seiten (HTML, JS, CSS) unverändert durchlässt.
 
 ## Lokal testen
 
@@ -25,7 +25,7 @@ Dann http://localhost:8080/api/bafoeg/app/ öffnen.
 
 1. Branch nach Forgejo pushen, Pull Request nach `main`. Kein direkter Push auf `main`, kein Force-Push.
 2. Der Merge startet den Workflow (Reiter „Actions“). Im Log stehen `image:` und `digest:`.
-3. Beides im Repo `public/public-prozesswerkstatt-infra` unter `deploy/dev` eintragen. README nennt dafür `service.yaml`, der Workflow `deployment.yaml`: nachsehen, wo das Image von `public-bafoeg-app` steht. **Nur diese Zeile ändern.** Was aus `deploy/dev` verschwindet, löscht die Plattform auch im Cluster.
+3. Im Repo `public/public-prozesswerkstatt-infra` in `deploy/dev/service.yaml` beim Deployment `bafoeg-service` zwei Zeilen ändern: `image:` (Form `...:<tag>@<digest>`) und `APP_VERSION` (der Tag). **Sonst nichts ändern:** `app.yaml` ist die Oberfläche der Plattform, und was aus `deploy/dev` verschwindet, wird auch im Cluster gelöscht.
 4. Nach etwa 2 Minuten prüfen: Prozesswerkstatt lädt noch, `/api/bafoeg/info` antwortet, `/api/bafoeg/app/` zeigt den Prototyp.
 
 Token nie in den Chat, in Dateien oder in die Remote-Adresse schreiben.
