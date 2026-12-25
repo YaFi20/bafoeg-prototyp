@@ -5,24 +5,38 @@ Ziel: https://app.public.bpm.ai.tha.de. Vercel bleibt online, bis das läuft.
 
 Regeln: Token nie in den Chat, in Dateien oder in die Remote-Adresse schreiben. Bei Fehlern nicht raten, sondern Adresse und Meldung zeigen.
 
-## 1. Repo und Token (macht ein Mensch im Browser)
+## 1. Repo und Token
 
-1. In Forgejo in der Organisation `public` ein **leeres** Repo `bafoeg-prototyp` anlegen, ohne README. Bei anderem Namen den Clone-Befehl in `.forgejo/workflows/build.yaml` anpassen.
-2. Token erzeugen: https://repository.bpm.ai.tha.de/user/settings/applications/tokens/new, Lesen und Schreiben für „repository“.
+- Das App-Repo gibt es schon: https://repository.bpm.ai.tha.de/public/public-bafoeg-app
+- Token erzeugt ein Mensch im Browser: https://repository.bpm.ai.tha.de/user/settings/applications/tokens/new, Lesen und Schreiben für „repository“.
 
-## 2. Code pushen
+## 2. Code übernehmen
+
+Das Repo kann schon Inhalt haben. Deshalb **zuerst ansehen, nichts überschreiben, kein Force-Push**.
 
 ```bash
 git clone https://github.com/YaFi20/bafoeg-prototyp.git
 cd bafoeg-prototyp
 git checkout feature/tha-deployment
-git remote add tha https://repository.bpm.ai.tha.de/public/bafoeg-prototyp.git
-git push tha feature/tha-deployment:main
+git remote add tha https://repository.bpm.ai.tha.de/public/public-bafoeg-app.git
+git fetch tha
+git branch -r --list 'tha/*'
+git ls-tree -r --name-only tha/main
 ```
 
-Git fragt nach Benutzername und Passwort, das Passwort ist das Token. Dieser erste Push füllt das leere Repo. Danach gilt auch dort die Branch-Regel aus `AGENTS.md`.
+Git fragt nach Benutzername und Passwort, das Passwort ist das Token.
 
-Der Push startet den Workflow (Reiter „Actions“). Die letzte Logzeile nennt das Image mit Tag und Digest.
+- **Repo ist leer** (kein `tha/main`): `git push tha feature/tha-deployment:main`
+- **Repo hat Inhalt:** Dateien mit unseren vergleichen, vor allem `Dockerfile`, `.forgejo/workflows/` und README. Vorgaben der Lehrkraft (Workflow, Runner, Image-Name) haben Vorrang vor unseren Dateien. Dann auf einem eigenen Branch zusammenführen und per Pull Request nach `main`:
+
+```bash
+git checkout -b feature/prototyp-umzug tha/main
+git merge --allow-unrelated-histories --no-commit feature/tha-deployment
+# Konflikte lösen, npm run build prüfen, committen
+git push -u tha feature/prototyp-umzug
+```
+
+Sobald der Stand auf `main` ist, startet der Workflow (Reiter „Actions“). Die letzte Logzeile nennt das Image mit Tag und Digest.
 
 ## 3. Ausrollen
 

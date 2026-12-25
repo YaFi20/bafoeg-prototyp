@@ -24,7 +24,7 @@ spec:
       containers:
         - name: app
           # TAG und DIGEST aus der letzten Zeile des Workflow-Logs eintragen
-          image: registry.bpm.ai.tha.de/public/bafoeg-prototyp:TAG@sha256:DIGEST
+          image: registry.bpm.ai.tha.de/public/public-bafoeg-app:TAG@sha256:DIGEST
           envFrom:
             - configMapRef:
                 name: public-bafoeg-app-stage # legt die Plattform an
