@@ -26,6 +26,7 @@ Ein Push auf einen anderen Branch erzeugt bei Vercel nur ein Preview-Deployment.
 ## Projekt in Kürze
 
 - Start lokal: `npm install`, dann `npm run dev`. Build: `npm run build`.
+- Nach Änderungen an `src/` für die THA-Plattform `npm run build:tha` ausführen und `webdist/` mitcommitten (siehe `docs/THA-DEPLOYMENT.md`).
 - Alle Daten sind simuliert und liegen im Browser (localStorage, Schlüssel `bafoeg-prototyp-v1`). Es gibt kein Backend und keine echten Behördendaten.
 - Wichtige Dateien: `src/store.jsx` (Zustand und Aktionen), `src/data.js` (Status, Nachweise, Beispielrechnung), `src/student.jsx` (Studierendenansicht), `src/amt.jsx` (Sachbearbeitung), `src/checker.jsx` (Förderchecker), `src/chat.jsx` (Assistent), `src/einfach.jsx` (Bescheid in einfacher Sprache).
 - Texte sind auf Deutsch. Der Prototyp bleibt als "Prototyp" bzw. "simuliert" gekennzeichnet und verwendet kein echtes Behörden-Branding.

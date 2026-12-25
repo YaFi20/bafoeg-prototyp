@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:tha": "vite build --outDir webdist --emptyOutDir",
     "preview": "vite preview"
   },
   "dependencies": {

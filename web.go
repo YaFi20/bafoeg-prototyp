@@ -11,13 +11,14 @@ import (
 // weil die Plattform nur diese Aufrufe an unser Backend weiterreicht.
 const webPath = "/api/bafoeg/app/"
 
-// dist/ entsteht durch npm run build (im Dockerfile automatisch).
+// webdist/ entsteht durch npm run build:tha und wird mit eingecheckt,
+// weil der THA-Runner keine npm-Pakete laden kann.
 //
-//go:embed dist
+//go:embed webdist
 var webFiles embed.FS
 
 func webHandler() (http.Handler, error) {
-	dist, err := fs.Sub(webFiles, "dist")
+	dist, err := fs.Sub(webFiles, "webdist")
 	if err != nil {
 		return nil, err
 	}

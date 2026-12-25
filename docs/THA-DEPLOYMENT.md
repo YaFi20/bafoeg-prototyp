@@ -14,10 +14,12 @@ Anleitung der Lehrkraft: https://start.bpm.ai.tha.de/agenten.md. Startgerüst un
 ## Lokal testen
 
 ```bash
-npm ci && npm run build && go run .
+npm ci && npm run build:tha && go run .
 ```
 
-Dann http://localhost:8080/api/bafoeg/app/ öffnen. Ohne vorheriges `npm run build` baut Go nicht, weil `dist/` fehlt.
+Dann http://localhost:8080/api/bafoeg/app/ öffnen. 
+
+**Wichtig:** Der THA-Build scheiterte an `npm ci` (vermutlich kein Zugriff auf npm). Deshalb ist die gebaute Oberfläche in `webdist/` eingecheckt. Nach jeder Änderung an `src/` erst `npm run build:tha` ausführen und `webdist/` mitcommitten, sonst zeigt die THA-Seite den alten Stand. Bei Konflikten in `webdist/` einfach neu bauen.
 
 ## Neue Version ausrollen
 
