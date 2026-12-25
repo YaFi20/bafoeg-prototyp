@@ -1,57 +1,29 @@
-# Umzug auf die THA-Plattform
+# Prototyp auf der THA-Plattform
 
-> **STOPP, noch nicht ausrollen (Stand 25.12.2026).** Im Repo `public-bafoeg-app` liegt ein Startgerüst der Lehrkraft. Danach liefert die Plattform die Oberfläche unter app.public.bpm.ai.tha.de selbst, und das Repo enthält nur das Backend unter `/api/bafoeg/**`. Die Dateien in `deploy/tha/` könnten diese Oberfläche ersetzen. Erst `deploy/dev` im Infra-Repo ansehen und den Weg klären, dann diese Anleitung anpassen.
+Anleitung der Lehrkraft: https://start.bpm.ai.tha.de/agenten.md. Startgerüst und Hinweise: README im Repo `public/public-bafoeg-app`.
 
-Anleitung der Lehrkraft: https://start.bpm.ai.tha.de/agenten.md (bei Widersprüchen gilt sie).
-Ziel: https://app.public.bpm.ai.tha.de. Vercel bleibt online, bis das läuft.
+## So ist es gedacht
 
-Regeln: Token nie in den Chat, in Dateien oder in die Remote-Adresse schreiben. Bei Fehlern nicht raten, sondern Adresse und Meldung zeigen.
+- https://app.public.bpm.ai.tha.de zeigt die Prozesswerkstatt der Plattform. **Die ersetzen wir nicht.**
+- `/api/bafoeg/**` reicht die Plattform an unser Backend (dieses Repo) weiter.
+- Unser Klick-Prototyp steckt im Backend und liegt unter https://app.public.bpm.ai.tha.de/api/bafoeg/app/
+- Vercel bleibt online, bis das läuft.
 
-## 1. Repo und Token
+**Noch nicht bestätigt:** ob die Plattform unter `/api/bafoeg/` auch ganze Seiten (HTML, JS, CSS) durchlässt. Das zeigt der erste Versuch oder die Antwort der Lehrkraft.
 
-- Das App-Repo gibt es schon: https://repository.bpm.ai.tha.de/public/public-bafoeg-app
-- Token erzeugt ein Mensch im Browser: https://repository.bpm.ai.tha.de/user/settings/applications/tokens/new, Lesen und Schreiben für „repository“.
-
-## 2. Code übernehmen
-
-Das Repo kann schon Inhalt haben. Deshalb **zuerst ansehen, nichts überschreiben, kein Force-Push**.
+## Lokal testen
 
 ```bash
-git clone https://github.com/YaFi20/bafoeg-prototyp.git
-cd bafoeg-prototyp
-git checkout feature/tha-deployment
-git remote add tha https://repository.bpm.ai.tha.de/public/public-bafoeg-app.git
-git fetch tha
-git branch -r --list 'tha/*'
-git ls-tree -r --name-only tha/main
+npm ci && npm run build && go run .
 ```
 
-Git fragt nach Benutzername und Passwort, das Passwort ist das Token.
+Dann http://localhost:8080/api/bafoeg/app/ öffnen. Ohne vorheriges `npm run build` baut Go nicht, weil `dist/` fehlt.
 
-- **Repo ist leer** (kein `tha/main`): `git push tha feature/tha-deployment:main`
-- **Repo hat Inhalt:** Dateien mit unseren vergleichen, vor allem `Dockerfile`, `.forgejo/workflows/` und README. Vorgaben der Lehrkraft (Workflow, Runner, Image-Name) haben Vorrang vor unseren Dateien. Dann auf einem eigenen Branch zusammenführen und per Pull Request nach `main`:
+## Neue Version ausrollen
 
-```bash
-git checkout -b feature/prototyp-umzug tha/main
-git merge --allow-unrelated-histories --no-commit feature/tha-deployment
-# Konflikte lösen, npm run build prüfen, committen
-git push -u tha feature/prototyp-umzug
-```
+1. Branch nach Forgejo pushen, Pull Request nach `main`. Kein direkter Push auf `main`, kein Force-Push.
+2. Der Merge startet den Workflow (Reiter „Actions“). Im Log stehen `image:` und `digest:`.
+3. Beides im Repo `public/public-prozesswerkstatt-infra` unter `deploy/dev` eintragen. README nennt dafür `service.yaml`, der Workflow `deployment.yaml`: nachsehen, wo das Image von `public-bafoeg-app` steht. **Nur diese Zeile ändern.** Was aus `deploy/dev` verschwindet, löscht die Plattform auch im Cluster.
+4. Nach etwa 2 Minuten prüfen: Prozesswerkstatt lädt noch, `/api/bafoeg/info` antwortet, `/api/bafoeg/app/` zeigt den Prototyp.
 
-Sobald der Stand auf `main` ist, startet der Workflow (Reiter „Actions“). Die letzte Logzeile nennt das Image mit Tag und Digest.
-
-## 3. Ausrollen
-
-1. `public/public-prozesswerkstatt-infra` klonen und **zuerst ansehen, was in `deploy/dev` liegt**. Was dort verschwindet, löscht die Plattform auch im Cluster.
-2. `deployment.yaml` und `service.yaml` aus `deploy/tha/` übernehmen und das Image aus dem Log eintragen.
-3. Gibt es schon eine `kustomization.yaml`, nur die beiden Einträge unter `resources` ergänzen, nicht überschreiben. Sonst die aus `deploy/tha/` nehmen.
-4. Auf `main` pushen. Der Abgleich läuft alle 2 Minuten.
-
-## 4. Prüfen
-
-- https://app.public.bpm.ai.tha.de/healthz meldet `ok`
-- Startseite lädt, ein Antrag lässt sich bis zum Bescheid durchklicken
-
-## Neue Version
-
-Push auf `main` in Forgejo, neues Image aus dem Log in `deployment.yaml` im Infra-Repo eintragen, pushen.
+Token nie in den Chat, in Dateien oder in die Remote-Adresse schreiben.

@@ -1,9 +1,7 @@
-# Baut das Image auf dem THA-Runner und schiebt es in die Registry.
-# Der Job läuft direkt im Runner: kein container:, kein services:, keine docker://-Actions.
-name: build
-on:
-  push:
-    branches: [main]
+# Plattform-Startgerüst (Dozent): Bau auf dem Runner eures Teams (BuildKit, Jobs laufen direkt im Runner,
+# kein `container:`). Image und Digest stehen im Log; beide gehören in deploy/dev/deployment.yaml des Repos
+# public-prozesswerkstatt-infra.
+on: {push: {branches: [main]}}
 jobs:
   build:
     runs-on: public-build
@@ -15,24 +13,20 @@ jobs:
           GIT_PASSWORD: ${{ secrets.GIT_PASSWORD }}
         run: |
           set -eu
-          auth=$(printf '%s:%s' "$GIT_USERNAME" "$GIT_PASSWORD" | base64 | tr -d '\n')
+          auth=$(printf '%s:%s' "$GIT_USERNAME" "$GIT_PASSWORD" | base64 -w0)
           git -c "http.extraHeader=Authorization: Basic $auth" clone --depth 1 "$GIT_URL/public-bafoeg-app.git" src
-      - name: Image bauen und pushen
+      - name: Bauen und pushen
         env:
           REGISTRY_HOST: ${{ vars.REGISTRY_HOST }}
           REGISTRY_REPOSITORY: ${{ vars.REGISTRY_REPOSITORY }}
           REGISTRY_DOCKER_CONFIG_JSON: ${{ secrets.REGISTRY_DOCKER_CONFIG_JSON }}
         run: |
           set -eu
-          cd src
-          mkdir -p "$HOME/.docker"
-          printf '%s' "$REGISTRY_DOCKER_CONFIG_JSON" > "$HOME/.docker/config.json"
+          mkdir -p "$HOME/.docker"; printf '%s' "$REGISTRY_DOCKER_CONFIG_JSON" > "$HOME/.docker/config.json"
           export DOCKER_CONFIG="$HOME/.docker"
-          tag=$(git rev-parse --short=8 HEAD)
+          cd src; tag=$(git rev-parse --short=8 HEAD)
           buildctl build --frontend dockerfile.v0 --local context=. --local dockerfile=. \
             --opt build-arg:BASE_REGISTRY="$REGISTRY_HOST" \
-            --output "type=image,name=$REGISTRY_REPOSITORY/public-bafoeg-app:$tag,push=true" \
-            --metadata-file /tmp/meta.json
-          digest=$(sed -n 's/.*"containerimage.digest": *"\([^"]*\)".*/\1/p' /tmp/meta.json)
-          test -n "$digest"
-          echo "Für deployment.yaml: $REGISTRY_REPOSITORY/public-bafoeg-app:$tag@$digest"
+            --output "type=image,name=$REGISTRY_REPOSITORY/public-bafoeg-app:$tag,push=true" --metadata-file /tmp/meta.json
+          echo "image: $REGISTRY_REPOSITORY/public-bafoeg-app:$tag"
+          echo "digest: $(sed -n 's/.*"containerimage.digest": *"\([^"]*\)".*/\1/p' /tmp/meta.json)"
