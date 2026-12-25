@@ -32,3 +32,5 @@ npm run dev
 ## Deployment
 
 Live: https://bafoeg-prototyp.vercel.app (Vercel, Auto-Deploy bei jedem Push auf `main`).
+
+Umzug auf die THA-Plattform: siehe [`docs/THA-DEPLOYMENT.md`](docs/THA-DEPLOYMENT.md).

@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: public-bafoeg-app
+  labels:
+    app: public-bafoeg-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: public-bafoeg-app
+  template:
+    metadata:
+      labels:
+        app: public-bafoeg-app
+    spec:
+      serviceAccountName: public-bafoeg-app # legt die Plattform an
+      imagePullSecrets:
+        - name: harbor-pull
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: app
+          # TAG und DIGEST aus der letzten Zeile des Workflow-Logs eintragen
+          image: registry.bpm.ai.tha.de/public/bafoeg-prototyp:TAG@sha256:DIGEST
+          envFrom:
+            - configMapRef:
+                name: public-bafoeg-app-stage # legt die Plattform an
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
